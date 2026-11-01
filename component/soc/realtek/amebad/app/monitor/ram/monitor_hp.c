@@ -32,7 +32,7 @@ CmdShellSwitch(
 	( void ) argv;
 
 	InterruptDis(UART_LOG_IRQ);	
-	ipc_send_message(IPC_INT_CHAN_SHELL_SWITCH, NULL);
+	ipc_send_message(IPC_INT_CHAN_SHELL_SWITCH, 0);
 
 	return 0;
 }

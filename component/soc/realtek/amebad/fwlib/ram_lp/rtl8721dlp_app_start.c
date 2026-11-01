@@ -506,6 +506,6 @@ IMAGE2_ENTRY_SECTION
 RAM_START_FUNCTION Img2EntryFun0 = {
 	app_start,
 		NULL,//SOCPS_WakeFromPG
-		NULL,
+		0,
 	
 };

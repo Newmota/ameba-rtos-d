@@ -361,7 +361,7 @@ void app_keyscan_init(u8 reset_status)
 
 	if(FALSE == reset_status) {
 		pmu_register_sleep_callback(PMU_KEYSCAN_DEVICE, (PSM_HOOK_FUN)app_keyscan_suspend, NULL, (PSM_HOOK_FUN)app_keyscan_resume, NULL);
-		InterruptRegister((IRQ_FUN) app_keyscan_irq_handler, KEYSCAN_IRQ, NULL, 5);
+		InterruptRegister((IRQ_FUN) app_keyscan_irq_handler, KEYSCAN_IRQ, 0, 5);
 		InterruptEn(KEYSCAN_IRQ, 5);
 	}
 }

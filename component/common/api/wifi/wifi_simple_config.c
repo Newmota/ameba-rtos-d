@@ -337,7 +337,7 @@ int SC_send_simple_config_ack(u8 round)
 	}
 #endif
 	printf("\nSending simple config ack\n");
-	FD_ZERO(&to_addr);
+	FD_ZERO((fd_set *)&to_addr);
 	to_addr.sin_family = AF_INET;
 	to_addr.sin_port = htons(8864);
 	to_addr.sin_addr.s_addr = (backup_sc_ctx->ip_addr);

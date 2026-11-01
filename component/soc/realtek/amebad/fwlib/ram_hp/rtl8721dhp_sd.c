@@ -1586,7 +1586,7 @@ SD_RESULT SD_Init(void)
 #if defined(SDIO) &&(SDIO == EMMC) 
 	card_info.sd_status = SD_INSERT;
 #else
-	InterruptRegister((IRQ_FUN)SD_IRQHandler, SDIO_HOST_IRQ, NULL, 5);
+	InterruptRegister((IRQ_FUN)SD_IRQHandler, SDIO_HOST_IRQ, 0, 5);
 	InterruptEn(SDIO_HOST_IRQ, 5);
 #endif
 	/* Initialize SD card */

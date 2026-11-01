@@ -673,7 +673,7 @@ static inline void ssi_write (spi_t *obj, int value)
 	PHAL_SSI_ADAPTOR ssi_adapter = &ssi_adapter_g[spi_idx];
 
 	while (!SSI_Writeable(ssi_adapter->spi_dev));
-		SSI_WriteData(ssi_adapter->spi_dev, value);
+	SSI_WriteData(ssi_adapter->spi_dev, value);
 }
 
 static inline int ssi_read(spi_t *obj)
@@ -682,7 +682,7 @@ static inline int ssi_read(spi_t *obj)
 	PHAL_SSI_ADAPTOR ssi_adapter = &ssi_adapter_g[spi_idx];
 
 	while (!SSI_Readable(ssi_adapter->spi_dev));
-		return (int)SSI_ReadData(ssi_adapter->spi_dev);
+	return (int)SSI_ReadData(ssi_adapter->spi_dev);
 }
 
 /**

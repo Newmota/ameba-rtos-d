@@ -33,7 +33,7 @@ CmdShellSwitch(
 
 	if ( km4_status_on()) {
 		InterruptDis(UART_LOG_IRQ_LP);
-		ipc_send_message(IPC_INT_CHAN_SHELL_SWITCH, NULL);
+		ipc_send_message(IPC_INT_CHAN_SHELL_SWITCH, 0);
 	}
 
 	return 0;

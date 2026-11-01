@@ -246,7 +246,6 @@ GLOBAL_CFLAGS += -Os -g
 #GLOBAL_CFLAGS += -specs nosys.specs 
 GLOBAL_CFLAGS += -march=armv8-m.base 
 GLOBAL_CFLAGS += -mthumb 
-GLOBAL_CFLAGS += -save-temps
 
 GLOBAL_CFLAGS += -D__ARM_FEATURE_DSP=0
 
@@ -262,7 +261,6 @@ GLOBAL_CFLAGS += -Wstrict-prototypes
 GLOBAL_CFLAGS += -Wundef
 GLOBAL_CFLAGS += -Wno-write-strings
 GLOBAL_CFLAGS += -Wno-maybe-uninitialized
-GLOBAL_CFLAGS += --save-temps
 GLOBAL_CFLAGS += -c
 GLOBAL_CFLAGS += -MMD -MP
 GLOBAL_CFLAGS += -fno-jump-tables #For link _thumb1_case_uqi issue

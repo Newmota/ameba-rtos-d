@@ -410,7 +410,6 @@ GLOBAL_CFLAGS += -Wno-maybe-uninitialized
 ifneq ($(CONFIG_MATTER_EN), y)
 GLOBAL_CFLAGS += -Wstrict-prototypes
 GLOBAL_CFLAGS += -Wundef
-GLOBAL_CFLAGS += --save-temps
 endif
 GLOBAL_CFLAGS += -c
 GLOBAL_CFLAGS += -MMD -MP
