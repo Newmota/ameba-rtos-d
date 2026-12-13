@@ -406,7 +406,10 @@ Certain platform allows computing and verifying the IP, UDP, TCP and ICMP checks
 #define LWIP_AUTOIP                     1
 #define TCPIP_THREAD_NAME              "TCP_IP" 
 
+/* A build that needs IPv6 defines LWIP_IPV6 for every source; the default stays IPv4 only. */
+#ifndef LWIP_IPV6
 #define LWIP_IPV6                       0
+#endif
 #if LWIP_IPV6
 #undef  MEMP_NUM_SYS_TIMEOUT
 #define MEMP_NUM_SYS_TIMEOUT            13

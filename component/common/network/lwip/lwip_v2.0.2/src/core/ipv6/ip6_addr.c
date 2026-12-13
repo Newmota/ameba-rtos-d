@@ -84,7 +84,7 @@ ip6addr_aton(const char *cp, ip6_addr_t *addr)
   for (s = cp; *s != 0; s++) {
     if (*s == ':') {
       zero_blocks--;
-    } else if (!isxdigit(*s)) {
+    } else if (!isxdigit((unsigned char)*s)) {
       break;
     }
   }
@@ -132,11 +132,11 @@ ip6addr_aton(const char *cp, ip6_addr_t *addr)
           }
         }
       }
-    } else if (isxdigit(*s)) {
+    } else if (isxdigit((unsigned char)*s)) {
       /* add current digit */
       current_block_value = (current_block_value << 4) +
-          (isdigit(*s) ? (u32_t)(*s - '0') :
-          (u32_t)(10 + (islower(*s) ? *s - 'a' : *s - 'A')));
+          (isdigit((unsigned char)*s) ? (u32_t)(*s - '0') :
+          (u32_t)(10 + (islower((unsigned char)*s) ? *s - 'a' : *s - 'A')));
     } else {
       /* unexpected digit, space? CRLF? */
       break;

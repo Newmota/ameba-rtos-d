@@ -788,8 +788,8 @@ void ttcp_test_tx(void *param)
 	
 	printf("\n\rttcp tx thread created");
 #if LWIP_VERSION_MAJOR >= 2
-	ip_addr_set_ip4_u32(&addr, inet_addr(ip));
-	if (!ip_addr_get_ip4_u32(&addr)) {
+	ip_addr_set_ip4_u32_val(addr, inet_addr(ip));
+	if (!ip4_addr_get_u32(ip_2_ip4(&addr))) {
 		printk("%s: address type error!", __FUNCTION__);
 		return;
 	}
@@ -862,8 +862,8 @@ void cmd_ttcp(int argc, char **argv)
 		// transmit
 		mode = TTCP_MODE_TRANSMIT;
 #if LWIP_VERSION_MAJOR >= 2
-		ip_addr_set_ip4_u32(&addr, inet_addr(argv[4]));
-		if (!ip_addr_get_ip4_u32(&addr)) {
+		ip_addr_set_ip4_u32_val(addr, inet_addr(argv[4]));
+		if (!ip4_addr_get_u32(ip_2_ip4(&addr))) {
 			printk("%s: address type error!", __FUNCTION__);
 			return;
 		}
@@ -887,8 +887,8 @@ void cmd_ttcp(int argc, char **argv)
 		// transmit
 		mode = TTCP_MODE_TRANSMIT;
 #if LWIP_VERSION_MAJOR >= 2
-		ip_addr_set_ip4_u32(&addr, inet_addr(argv[4]));
-		if (!ip_addr_get_ip4_u32(&addr)) {
+		ip_addr_set_ip4_u32_val(addr, inet_addr(argv[4]));
+		if (!ip4_addr_get_u32(ip_2_ip4(&addr))) {
 			printk("%s: address type error!", __FUNCTION__);
 			return;
 		}

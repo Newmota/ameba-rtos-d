@@ -167,7 +167,7 @@ int netif_is_valid_IP(int idx, unsigned char *ip_dest)
 #endif
 
 #if LWIP_VERSION_MAJOR >= 2
-	ip_addr_set_ip4_u32(&addr, *ip_dest_addr);
+	ip_addr_set_ip4_u32_val(addr, *ip_dest_addr);
 #else
 	addr.addr = *ip_dest_addr;
 #endif
